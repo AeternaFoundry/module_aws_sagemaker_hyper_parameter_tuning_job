@@ -46,6 +46,9 @@ Optional:
             - convergence_detected (optional, block):
                 - complete_on_convergence (optional)
             - target_objective_metric_value (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
     - training_job_definition (block):
         - algorithm_specification (optional, block):
             - algorithm_name (optional)
@@ -312,6 +315,10 @@ EOT
         target_objective_metric_value = optional(number)
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
     training_job_definition = optional(list(object({
       algorithm_specification = optional(list(object({
         algorithm_name = optional(string)

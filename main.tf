@@ -103,6 +103,14 @@ resource "aws_sagemaker_hyper_parameter_tuning_job" "sagemaker_hyper_parameter_t
     }
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
+
   dynamic "training_job_definition" {
     for_each = each.value.training_job_definition != null ? each.value.training_job_definition : []
     content {
